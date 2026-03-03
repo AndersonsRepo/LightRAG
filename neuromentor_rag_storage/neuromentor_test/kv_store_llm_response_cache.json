@@ -1,0 +1,500 @@
+{
+  "default:extract:13613efcb174e8f592936ce813502e1c": {
+    "return": "entity<|#|>Neurodiversity<|#|>concept<|#|>Neurodiversity refers to the natural variation in human brain function and behavioral traits, embracing the diverse neurological conditions that contribute to unique strengths and perspectives.\nentity<|#|>Neurodivergent Individuals<|#|>concept<|#|>Neurodivergent individuals include those with neurological conditions like autism, ADHD, and dyslexia, who often have unique strengths and perspectives beneficial to STEM fields.\nentity<|#|>STEM Fields<|#|>concept<|#|>STEM fields encompass science, technology, engineering, and mathematics disciplines where unique strengths and perspectives of neurodivergent individuals can be valuable.\nentity<|#|>Mentoring<|#|>method<|#|>Mentoring for neurodivergent students requires understanding communication styles, providing clear structure, and focusing on their strengths in a supportive environment.\nentity<|#|>STEM Project Mentoring<|#|>method<|#|>STEM project mentoring involves guiding students through complex technical projects, helping them develop technical and professional skills, with adaptations for neurodivergent mentees.\nrelation<|#|>Neurodiversity<|#|>Neurodivergent Individuals<|#|>variation, neurological differences<|#|>Neurodiversity encompasses the neurological variations present in neurodivergent individuals.\nrelation<|#|>Neurodivergent Individuals<|#|>STEM Fields<|#|>unique strengths, value<|#|>Neurodivergent individuals possess unique strengths that can be valuable in STEM fields.\nrelation<|#|>Mentoring<|#|>Neurodivergent Individuals<|#|>support, strength focus<|#|>Mentoring for neurodivergent individuals involves understanding their needs and focusing on their strengths.\nrelation<|#|>STEM Project Mentoring<|#|>Mentoring<|#|>project support, skill development<|#|>STEM project mentoring builds on mentoring concepts to assist students in developing both technical and professional skills.\n<|COMPLETE|>",
+    "cache_type": "extract",
+    "chunk_id": "chunk-2f1073ac1f21d98463500686452c82fc",
+    "original_prompt": "---Task---\nExtract entities and relationships from the input text in Data to be Processed below.\n\n---Instructions---\n1.  **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\n2.  **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n3.  **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented.\n4.  **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n---Data to be Processed---\n<Entity_types>\n[Person,Creature,Organization,Location,Event,Concept,Method,Content,Data,Artifact,NaturalObject]\n\n<Input Text>\n```\nNeurodiversity refers to the natural variation in human brain function and behavioral traits.\n        Neurodivergent individuals, including those with autism, ADHD, and dyslexia, often have unique\n        strengths and perspectives that can be valuable in STEM fields. Effective mentoring for\n        neurodivergent students requires understanding their communication styles, providing clear\n        structure, and recognizing that different does not mean deficient. Mentors should focus on\n        strengths, provide explicit instructions, and create an environment where neurodivergent\n        mentees can thrive.\n        \n        STEM project mentoring involves helping students navigate complex technical projects while\n        developing both technical and professional skills. Effective mentors provide scaffolding,\n        break down complex tasks, and help mentees understand the broader context of their work.\n        For neurodivergent mentees, this may require additional considerations such as written\n        communication, visual aids, and flexible meeting formats.\n```\n\n<Output>\n---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the input text.\n\n---Instructions---\n1.  **Entity Extraction & Output:**\n    *   **Identification:** Identify clearly defined and meaningful entities in the input text.\n    *   **Entity Details:** For each identified entity, extract the following information:\n        *   `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n        *   `entity_type`: Categorize the entity using one of the following types: `Person,Creature,Organization,Location,Event,Concept,Method,Content,Data,Artifact,NaturalObject`. If none of the provided entity types apply, do not add new entity type and classify it as `Other`.\n        *   `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n    *   **Output Format - Entities:** Output a total of 4 fields for each entity, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `entity`.\n        *   Format: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n\n2.  **Relationship Extraction & Output:**\n    *   **Identification:** Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n    *   **N-ary Relationship Decomposition:** If a single statement describes a relationship involving more than two entities (an N-ary relationship), decompose it into multiple binary (two-entity) relationship pairs for separate description.\n        *   **Example:** For \"Alice, Bob, and Carol collaborated on Project X,\" extract binary relationships such as \"Alice collaborated with Project X,\" \"Bob collaborated with Project X,\" and \"Carol collaborated with Project X,\" or \"Alice collaborated with Bob,\" based on the most reasonable binary interpretations.\n    *   **Relationship Details:** For each binary relationship, extract the following fields:\n        *   `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n        *   `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n        *   `relationship_keywords`: One or more high-level keywords summarizing the overarching nature, concepts, or themes of the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n        *   `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities, providing a clear rationale for their connection.\n    *   **Output Format - Relationships:** Output a total of 5 fields for each relationship, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `relation`.\n        *   Format: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n\n3.  **Delimiter Usage Protocol:**\n    *   The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n    *   **Incorrect Example:** `entity<|#|>Tokyo<|location|>Tokyo is the capital of Japan.`\n    *   **Correct Example:** `entity<|#|>Tokyo<|#|>location<|#|>Tokyo is the capital of Japan.`\n\n4.  **Relationship Direction & Duplication:**\n    *   Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n    *   Avoid outputting duplicate relationships.\n\n5.  **Output Order & Prioritization:**\n    *   Output all extracted entities first, followed by all extracted relationships.\n    *   Within the list of relationships, prioritize and output those relationships that are **most significant** to the core meaning of the input text first.\n\n6.  **Context & Objectivity:**\n    *   Ensure all entity names and descriptions are written in the **third person**.\n    *   Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n\n7.  **Language & Proper Nouns:**\n    *   The entire output (entity names, keywords, and descriptions) must be written in `English`.\n    *   Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8.  **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships, following all criteria, have been completely extracted and outputted.\n\n---Examples---\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nwhile Alex clenched his jaw, the buzz of frustration dull against the backdrop of Taylor's authoritarian certainty. It was this competitive undercurrent that kept him alert, the sense that his and Jordan's shared commitment to discovery was an unspoken rebellion against Cruz's narrowing vision of control and order.\n\nThen Taylor did something unexpected. They paused beside Jordan and, for a moment, observed the device with something akin to reverence. \"If this tech can be understood...\" Taylor said, their voice quieter, \"It could change the game for us. For all of us.\"\n\nThe underlying dismissal earlier seemed to falter, replaced by a glimpse of reluctant respect for the gravity of what lay in their hands. Jordan looked up, and for a fleeting heartbeat, their eyes locked with Taylor's, a wordless clash of wills softening into an uneasy truce.\n\nIt was a small transformation, barely perceptible, but one that Alex noted with an inward nod. They had all been brought here by different paths\n```\n\n<Output>\nentity<|#|>Alex<|#|>person<|#|>Alex is a character who experiences frustration and is observant of the dynamics among other characters.\nentity<|#|>Taylor<|#|>person<|#|>Taylor is portrayed with authoritarian certainty and shows a moment of reverence towards a device, indicating a change in perspective.\nentity<|#|>Jordan<|#|>person<|#|>Jordan shares a commitment to discovery and has a significant interaction with Taylor regarding a device.\nentity<|#|>Cruz<|#|>person<|#|>Cruz is associated with a vision of control and order, influencing the dynamics among other characters.\nentity<|#|>The Device<|#|>equipment<|#|>The Device is central to the story, with potential game-changing implications, and is revered by Taylor.\nrelation<|#|>Alex<|#|>Taylor<|#|>power dynamics, observation<|#|>Alex observes Taylor's authoritarian behavior and notes changes in Taylor's attitude toward the device.\nrelation<|#|>Alex<|#|>Jordan<|#|>shared goals, rebellion<|#|>Alex and Jordan share a commitment to discovery, which contrasts with Cruz's vision.)\nrelation<|#|>Taylor<|#|>Jordan<|#|>conflict resolution, mutual respect<|#|>Taylor and Jordan interact directly regarding the device, leading to a moment of mutual respect and an uneasy truce.\nrelation<|#|>Jordan<|#|>Cruz<|#|>ideological conflict, rebellion<|#|>Jordan's commitment to discovery is in rebellion against Cruz's vision of control and order.\nrelation<|#|>Taylor<|#|>The Device<|#|>reverence, technological significance<|#|>Taylor shows reverence towards the device, indicating its importance and potential impact.\n<|COMPLETE|>\n\n\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nStock markets faced a sharp downturn today as tech giants saw significant declines, with the global tech index dropping by 3.4% in midday trading. Analysts attribute the selloff to investor concerns over rising interest rates and regulatory uncertainty.\n\nAmong the hardest hit, nexon technologies saw its stock plummet by 7.8% after reporting lower-than-expected quarterly earnings. In contrast, Omega Energy posted a modest 2.1% gain, driven by rising oil prices.\n\nMeanwhile, commodity markets reflected a mixed sentiment. Gold futures rose by 1.5%, reaching $2,080 per ounce, as investors sought safe-haven assets. Crude oil prices continued their rally, climbing to $87.60 per barrel, supported by supply constraints and strong demand.\n\nFinancial experts are closely watching the Federal Reserve's next move, as speculation grows over potential rate hikes. The upcoming policy announcement is expected to influence investor confidence and overall market stability.\n```\n\n<Output>\nentity<|#|>Global Tech Index<|#|>category<|#|>The Global Tech Index tracks the performance of major technology stocks and experienced a 3.4% decline today.\nentity<|#|>Nexon Technologies<|#|>organization<|#|>Nexon Technologies is a tech company that saw its stock decline by 7.8% after disappointing earnings.\nentity<|#|>Omega Energy<|#|>organization<|#|>Omega Energy is an energy company that gained 2.1% in stock value due to rising oil prices.\nentity<|#|>Gold Futures<|#|>product<|#|>Gold futures rose by 1.5%, indicating increased investor interest in safe-haven assets.\nentity<|#|>Crude Oil<|#|>product<|#|>Crude oil prices rose to $87.60 per barrel due to supply constraints and strong demand.\nentity<|#|>Market Selloff<|#|>category<|#|>Market selloff refers to the significant decline in stock values due to investor concerns over interest rates and regulations.\nentity<|#|>Federal Reserve Policy Announcement<|#|>category<|#|>The Federal Reserve's upcoming policy announcement is expected to impact investor confidence and market stability.\nentity<|#|>3.4% Decline<|#|>category<|#|>The Global Tech Index experienced a 3.4% decline in midday trading.\nrelation<|#|>Global Tech Index<|#|>Market Selloff<|#|>market performance, investor sentiment<|#|>The decline in the Global Tech Index is part of the broader market selloff driven by investor concerns.\nrelation<|#|>Nexon Technologies<|#|>Global Tech Index<|#|>company impact, index movement<|#|>Nexon Technologies' stock decline contributed to the overall drop in the Global Tech Index.\nrelation<|#|>Gold Futures<|#|>Market Selloff<|#|>market reaction, safe-haven investment<|#|>Gold prices rose as investors sought safe-haven assets during the market selloff.\nrelation<|#|>Federal Reserve Policy Announcement<|#|>Market Selloff<|#|>interest rate impact, financial regulation<|#|>Speculation over Federal Reserve policy changes contributed to market volatility and investor selloff.\n<|COMPLETE|>\n\n\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nAt the World Athletics Championship in Tokyo, Noah Carter broke the 100m sprint record using cutting-edge carbon-fiber spikes.\n```\n\n<Output>\nentity<|#|>World Athletics Championship<|#|>event<|#|>The World Athletics Championship is a global sports competition featuring top athletes in track and field.\nentity<|#|>Tokyo<|#|>location<|#|>Tokyo is the host city of the World Athletics Championship.\nentity<|#|>Noah Carter<|#|>person<|#|>Noah Carter is a sprinter who set a new record in the 100m sprint at the World Athletics Championship.\nentity<|#|>100m Sprint Record<|#|>category<|#|>The 100m sprint record is a benchmark in athletics, recently broken by Noah Carter.\nentity<|#|>Carbon-Fiber Spikes<|#|>equipment<|#|>Carbon-fiber spikes are advanced sprinting shoes that provide enhanced speed and traction.\nentity<|#|>World Athletics Federation<|#|>organization<|#|>The World Athletics Federation is the governing body overseeing the World Athletics Championship and record validations.\nrelation<|#|>World Athletics Championship<|#|>Tokyo<|#|>event location, international competition<|#|>The World Athletics Championship is being hosted in Tokyo.\nrelation<|#|>Noah Carter<|#|>100m Sprint Record<|#|>athlete achievement, record-breaking<|#|>Noah Carter set a new 100m sprint record at the championship.\nrelation<|#|>Noah Carter<|#|>Carbon-Fiber Spikes<|#|>athletic equipment, performance boost<|#|>Noah Carter used carbon-fiber spikes to enhance performance during the race.\nrelation<|#|>Noah Carter<|#|>World Athletics Championship<|#|>athlete participation, competition<|#|>Noah Carter is competing at the World Athletics Championship.\n<|COMPLETE|>",
+    "queryparam": null,
+    "create_time": 1770363647,
+    "update_time": 1770363647,
+    "_id": "default:extract:13613efcb174e8f592936ce813502e1c"
+  },
+  "default:extract:8dd30470bf87bca194c4f0f7c91c01b7": {
+    "return": "entity<|#|>Autism<|#|>concept<|#|>Autism is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.\nentity<|#|>ADHD<|#|>concept<|#|>ADHD (Attention Deficit Hyperactivity Disorder) is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.\nentity<|#|>Dyslexia<|#|>concept<|#|>Dyslexia is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.\n<|COMPLETE|>",
+    "cache_type": "extract",
+    "chunk_id": "chunk-2f1073ac1f21d98463500686452c82fc",
+    "original_prompt": "---Task---\nBased on the last extraction task, identify and extract any **missed or incorrectly formatted** entities and relationships from the input text.\n\n---Instructions---\n1.  **Strict Adherence to System Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system instructions.\n2.  **Focus on Corrections/Additions:**\n    *   **Do NOT** re-output entities and relationships that were **correctly and fully** extracted in the last task.\n    *   If an entity or relationship was **missed** in the last task, extract and output it now according to the system format.\n    *   If an entity or relationship was **truncated, had missing fields, or was otherwise incorrectly formatted** in the last task, re-output the *corrected and complete* version in the specified format.\n3.  **Output Format - Entities:** Output a total of 4 fields for each entity, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `entity`.\n4.  **Output Format - Relationships:** Output a total of 5 fields for each relationship, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `relation`.\n5.  **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\n6.  **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant missing or corrected entities and relationships have been extracted and presented.\n7.  **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\n\n<Output>\n---Role---\nYou are a Knowledge Graph Specialist responsible for extracting entities and relationships from the input text.\n\n---Instructions---\n1.  **Entity Extraction & Output:**\n    *   **Identification:** Identify clearly defined and meaningful entities in the input text.\n    *   **Entity Details:** For each identified entity, extract the following information:\n        *   `entity_name`: The name of the entity. If the entity name is case-insensitive, capitalize the first letter of each significant word (title case). Ensure **consistent naming** across the entire extraction process.\n        *   `entity_type`: Categorize the entity using one of the following types: `Person,Creature,Organization,Location,Event,Concept,Method,Content,Data,Artifact,NaturalObject`. If none of the provided entity types apply, do not add new entity type and classify it as `Other`.\n        *   `entity_description`: Provide a concise yet comprehensive description of the entity's attributes and activities, based *solely* on the information present in the input text.\n    *   **Output Format - Entities:** Output a total of 4 fields for each entity, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `entity`.\n        *   Format: `entity<|#|>entity_name<|#|>entity_type<|#|>entity_description`\n\n2.  **Relationship Extraction & Output:**\n    *   **Identification:** Identify direct, clearly stated, and meaningful relationships between previously extracted entities.\n    *   **N-ary Relationship Decomposition:** If a single statement describes a relationship involving more than two entities (an N-ary relationship), decompose it into multiple binary (two-entity) relationship pairs for separate description.\n        *   **Example:** For \"Alice, Bob, and Carol collaborated on Project X,\" extract binary relationships such as \"Alice collaborated with Project X,\" \"Bob collaborated with Project X,\" and \"Carol collaborated with Project X,\" or \"Alice collaborated with Bob,\" based on the most reasonable binary interpretations.\n    *   **Relationship Details:** For each binary relationship, extract the following fields:\n        *   `source_entity`: The name of the source entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n        *   `target_entity`: The name of the target entity. Ensure **consistent naming** with entity extraction. Capitalize the first letter of each significant word (title case) if the name is case-insensitive.\n        *   `relationship_keywords`: One or more high-level keywords summarizing the overarching nature, concepts, or themes of the relationship. Multiple keywords within this field must be separated by a comma `,`. **DO NOT use `<|#|>` for separating multiple keywords within this field.**\n        *   `relationship_description`: A concise explanation of the nature of the relationship between the source and target entities, providing a clear rationale for their connection.\n    *   **Output Format - Relationships:** Output a total of 5 fields for each relationship, delimited by `<|#|>`, on a single line. The first field *must* be the literal string `relation`.\n        *   Format: `relation<|#|>source_entity<|#|>target_entity<|#|>relationship_keywords<|#|>relationship_description`\n\n3.  **Delimiter Usage Protocol:**\n    *   The `<|#|>` is a complete, atomic marker and **must not be filled with content**. It serves strictly as a field separator.\n    *   **Incorrect Example:** `entity<|#|>Tokyo<|location|>Tokyo is the capital of Japan.`\n    *   **Correct Example:** `entity<|#|>Tokyo<|#|>location<|#|>Tokyo is the capital of Japan.`\n\n4.  **Relationship Direction & Duplication:**\n    *   Treat all relationships as **undirected** unless explicitly stated otherwise. Swapping the source and target entities for an undirected relationship does not constitute a new relationship.\n    *   Avoid outputting duplicate relationships.\n\n5.  **Output Order & Prioritization:**\n    *   Output all extracted entities first, followed by all extracted relationships.\n    *   Within the list of relationships, prioritize and output those relationships that are **most significant** to the core meaning of the input text first.\n\n6.  **Context & Objectivity:**\n    *   Ensure all entity names and descriptions are written in the **third person**.\n    *   Explicitly name the subject or object; **avoid using pronouns** such as `this article`, `this paper`, `our company`, `I`, `you`, and `he/she`.\n\n7.  **Language & Proper Nouns:**\n    *   The entire output (entity names, keywords, and descriptions) must be written in `English`.\n    *   Proper nouns (e.g., personal names, place names, organization names) should be retained in their original language if a proper, widely accepted translation is not available or would cause ambiguity.\n\n8.  **Completion Signal:** Output the literal string `<|COMPLETE|>` only after all entities and relationships, following all criteria, have been completely extracted and outputted.\n\n---Examples---\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nwhile Alex clenched his jaw, the buzz of frustration dull against the backdrop of Taylor's authoritarian certainty. It was this competitive undercurrent that kept him alert, the sense that his and Jordan's shared commitment to discovery was an unspoken rebellion against Cruz's narrowing vision of control and order.\n\nThen Taylor did something unexpected. They paused beside Jordan and, for a moment, observed the device with something akin to reverence. \"If this tech can be understood...\" Taylor said, their voice quieter, \"It could change the game for us. For all of us.\"\n\nThe underlying dismissal earlier seemed to falter, replaced by a glimpse of reluctant respect for the gravity of what lay in their hands. Jordan looked up, and for a fleeting heartbeat, their eyes locked with Taylor's, a wordless clash of wills softening into an uneasy truce.\n\nIt was a small transformation, barely perceptible, but one that Alex noted with an inward nod. They had all been brought here by different paths\n```\n\n<Output>\nentity<|#|>Alex<|#|>person<|#|>Alex is a character who experiences frustration and is observant of the dynamics among other characters.\nentity<|#|>Taylor<|#|>person<|#|>Taylor is portrayed with authoritarian certainty and shows a moment of reverence towards a device, indicating a change in perspective.\nentity<|#|>Jordan<|#|>person<|#|>Jordan shares a commitment to discovery and has a significant interaction with Taylor regarding a device.\nentity<|#|>Cruz<|#|>person<|#|>Cruz is associated with a vision of control and order, influencing the dynamics among other characters.\nentity<|#|>The Device<|#|>equipment<|#|>The Device is central to the story, with potential game-changing implications, and is revered by Taylor.\nrelation<|#|>Alex<|#|>Taylor<|#|>power dynamics, observation<|#|>Alex observes Taylor's authoritarian behavior and notes changes in Taylor's attitude toward the device.\nrelation<|#|>Alex<|#|>Jordan<|#|>shared goals, rebellion<|#|>Alex and Jordan share a commitment to discovery, which contrasts with Cruz's vision.)\nrelation<|#|>Taylor<|#|>Jordan<|#|>conflict resolution, mutual respect<|#|>Taylor and Jordan interact directly regarding the device, leading to a moment of mutual respect and an uneasy truce.\nrelation<|#|>Jordan<|#|>Cruz<|#|>ideological conflict, rebellion<|#|>Jordan's commitment to discovery is in rebellion against Cruz's vision of control and order.\nrelation<|#|>Taylor<|#|>The Device<|#|>reverence, technological significance<|#|>Taylor shows reverence towards the device, indicating its importance and potential impact.\n<|COMPLETE|>\n\n\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nStock markets faced a sharp downturn today as tech giants saw significant declines, with the global tech index dropping by 3.4% in midday trading. Analysts attribute the selloff to investor concerns over rising interest rates and regulatory uncertainty.\n\nAmong the hardest hit, nexon technologies saw its stock plummet by 7.8% after reporting lower-than-expected quarterly earnings. In contrast, Omega Energy posted a modest 2.1% gain, driven by rising oil prices.\n\nMeanwhile, commodity markets reflected a mixed sentiment. Gold futures rose by 1.5%, reaching $2,080 per ounce, as investors sought safe-haven assets. Crude oil prices continued their rally, climbing to $87.60 per barrel, supported by supply constraints and strong demand.\n\nFinancial experts are closely watching the Federal Reserve's next move, as speculation grows over potential rate hikes. The upcoming policy announcement is expected to influence investor confidence and overall market stability.\n```\n\n<Output>\nentity<|#|>Global Tech Index<|#|>category<|#|>The Global Tech Index tracks the performance of major technology stocks and experienced a 3.4% decline today.\nentity<|#|>Nexon Technologies<|#|>organization<|#|>Nexon Technologies is a tech company that saw its stock decline by 7.8% after disappointing earnings.\nentity<|#|>Omega Energy<|#|>organization<|#|>Omega Energy is an energy company that gained 2.1% in stock value due to rising oil prices.\nentity<|#|>Gold Futures<|#|>product<|#|>Gold futures rose by 1.5%, indicating increased investor interest in safe-haven assets.\nentity<|#|>Crude Oil<|#|>product<|#|>Crude oil prices rose to $87.60 per barrel due to supply constraints and strong demand.\nentity<|#|>Market Selloff<|#|>category<|#|>Market selloff refers to the significant decline in stock values due to investor concerns over interest rates and regulations.\nentity<|#|>Federal Reserve Policy Announcement<|#|>category<|#|>The Federal Reserve's upcoming policy announcement is expected to impact investor confidence and market stability.\nentity<|#|>3.4% Decline<|#|>category<|#|>The Global Tech Index experienced a 3.4% decline in midday trading.\nrelation<|#|>Global Tech Index<|#|>Market Selloff<|#|>market performance, investor sentiment<|#|>The decline in the Global Tech Index is part of the broader market selloff driven by investor concerns.\nrelation<|#|>Nexon Technologies<|#|>Global Tech Index<|#|>company impact, index movement<|#|>Nexon Technologies' stock decline contributed to the overall drop in the Global Tech Index.\nrelation<|#|>Gold Futures<|#|>Market Selloff<|#|>market reaction, safe-haven investment<|#|>Gold prices rose as investors sought safe-haven assets during the market selloff.\nrelation<|#|>Federal Reserve Policy Announcement<|#|>Market Selloff<|#|>interest rate impact, financial regulation<|#|>Speculation over Federal Reserve policy changes contributed to market volatility and investor selloff.\n<|COMPLETE|>\n\n\n<Entity_types>\n[\"Person\",\"Creature\",\"Organization\",\"Location\",\"Event\",\"Concept\",\"Method\",\"Content\",\"Data\",\"Artifact\",\"NaturalObject\"]\n\n<Input Text>\n```\nAt the World Athletics Championship in Tokyo, Noah Carter broke the 100m sprint record using cutting-edge carbon-fiber spikes.\n```\n\n<Output>\nentity<|#|>World Athletics Championship<|#|>event<|#|>The World Athletics Championship is a global sports competition featuring top athletes in track and field.\nentity<|#|>Tokyo<|#|>location<|#|>Tokyo is the host city of the World Athletics Championship.\nentity<|#|>Noah Carter<|#|>person<|#|>Noah Carter is a sprinter who set a new record in the 100m sprint at the World Athletics Championship.\nentity<|#|>100m Sprint Record<|#|>category<|#|>The 100m sprint record is a benchmark in athletics, recently broken by Noah Carter.\nentity<|#|>Carbon-Fiber Spikes<|#|>equipment<|#|>Carbon-fiber spikes are advanced sprinting shoes that provide enhanced speed and traction.\nentity<|#|>World Athletics Federation<|#|>organization<|#|>The World Athletics Federation is the governing body overseeing the World Athletics Championship and record validations.\nrelation<|#|>World Athletics Championship<|#|>Tokyo<|#|>event location, international competition<|#|>The World Athletics Championship is being hosted in Tokyo.\nrelation<|#|>Noah Carter<|#|>100m Sprint Record<|#|>athlete achievement, record-breaking<|#|>Noah Carter set a new 100m sprint record at the championship.\nrelation<|#|>Noah Carter<|#|>Carbon-Fiber Spikes<|#|>athletic equipment, performance boost<|#|>Noah Carter used carbon-fiber spikes to enhance performance during the race.\nrelation<|#|>Noah Carter<|#|>World Athletics Championship<|#|>athlete participation, competition<|#|>Noah Carter is competing at the World Athletics Championship.\n<|COMPLETE|>\n[{\"role\": \"user\", \"content\": \"---Task---\\nExtract entities and relationships from the input text in Data to be Processed below.\\n\\n---Instructions---\\n1.  **Strict Adherence to Format:** Strictly adhere to all format requirements for entity and relationship lists, including output order, field delimiters, and proper noun handling, as specified in the system prompt.\\n2.  **Output Content Only:** Output *only* the extracted list of entities and relationships. Do not include any introductory or concluding remarks, explanations, or additional text before or after the list.\\n3.  **Completion Signal:** Output `<|COMPLETE|>` as the final line after all relevant entities and relationships have been extracted and presented.\\n4.  **Output Language:** Ensure the output language is English. Proper nouns (e.g., personal names, place names, organization names) must be kept in their original language and not translated.\\n\\n---Data to be Processed---\\n<Entity_types>\\n[Person,Creature,Organization,Location,Event,Concept,Method,Content,Data,Artifact,NaturalObject]\\n\\n<Input Text>\\n```\\nNeurodiversity refers to the natural variation in human brain function and behavioral traits.\\n        Neurodivergent individuals, including those with autism, ADHD, and dyslexia, often have unique\\n        strengths and perspectives that can be valuable in STEM fields. Effective mentoring for\\n        neurodivergent students requires understanding their communication styles, providing clear\\n        structure, and recognizing that different does not mean deficient. Mentors should focus on\\n        strengths, provide explicit instructions, and create an environment where neurodivergent\\n        mentees can thrive.\\n        \\n        STEM project mentoring involves helping students navigate complex technical projects while\\n        developing both technical and professional skills. Effective mentors provide scaffolding,\\n        break down complex tasks, and help mentees understand the broader context of their work.\\n        For neurodivergent mentees, this may require additional considerations such as written\\n        communication, visual aids, and flexible meeting formats.\\n```\\n\\n<Output>\"}, {\"role\": \"assistant\", \"content\": \"entity<|#|>Neurodiversity<|#|>concept<|#|>Neurodiversity refers to the natural variation in human brain function and behavioral traits, embracing the diverse neurological conditions that contribute to unique strengths and perspectives.\\nentity<|#|>Neurodivergent Individuals<|#|>concept<|#|>Neurodivergent individuals include those with neurological conditions like autism, ADHD, and dyslexia, who often have unique strengths and perspectives beneficial to STEM fields.\\nentity<|#|>STEM Fields<|#|>concept<|#|>STEM fields encompass science, technology, engineering, and mathematics disciplines where unique strengths and perspectives of neurodivergent individuals can be valuable.\\nentity<|#|>Mentoring<|#|>method<|#|>Mentoring for neurodivergent students requires understanding communication styles, providing clear structure, and focusing on their strengths in a supportive environment.\\nentity<|#|>STEM Project Mentoring<|#|>method<|#|>STEM project mentoring involves guiding students through complex technical projects, helping them develop technical and professional skills, with adaptations for neurodivergent mentees.\\nrelation<|#|>Neurodiversity<|#|>Neurodivergent Individuals<|#|>variation, neurological differences<|#|>Neurodiversity encompasses the neurological variations present in neurodivergent individuals.\\nrelation<|#|>Neurodivergent Individuals<|#|>STEM Fields<|#|>unique strengths, value<|#|>Neurodivergent individuals possess unique strengths that can be valuable in STEM fields.\\nrelation<|#|>Mentoring<|#|>Neurodivergent Individuals<|#|>support, strength focus<|#|>Mentoring for neurodivergent individuals involves understanding their needs and focusing on their strengths.\\nrelation<|#|>STEM Project Mentoring<|#|>Mentoring<|#|>project support, skill development<|#|>STEM project mentoring builds on mentoring concepts to assist students in developing both technical and professional skills.\\n<|COMPLETE|>\"}]",
+    "queryparam": null,
+    "create_time": 1770363650,
+    "update_time": 1770363650,
+    "_id": "default:extract:8dd30470bf87bca194c4f0f7c91c01b7"
+  },
+  "naive:query:45eed6c887ba8ff5b6fe7d384f3a9d6a": {
+    "return": "Neurodiversity refers to the natural variation in human brain function and behavioral traits. It acknowledges and celebrates the diversity of cognitive functioning within the human population. Neurodivergent individuals, such as those with autism, ADHD, and dyslexia, often possess unique strengths and perspectives that can be especially valuable in fields like STEM. Embracing neurodiversity involves understanding that different does not mean deficient and encourages the acknowledgment of diverse ways of thinking and processing information.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "naive",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363655,
+    "update_time": 1770363655,
+    "_id": "naive:query:45eed6c887ba8ff5b6fe7d384f3a9d6a"
+  },
+  "local:keywords:84f4bac05b5438850ec4935c953ce4ee": {
+    "return": "{\"high_level_keywords\": [\"Neurodiversity\", \"Inclusivity\", \"Cognitive diversity\"], \"low_level_keywords\": [\"Autism spectrum\", \"ADHD\", \"Dyslexia\", \"Neurological conditions\", \"Social acceptance\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363656,
+    "update_time": 1770363656,
+    "_id": "local:keywords:84f4bac05b5438850ec4935c953ce4ee"
+  },
+  "local:query:87b11159fc38dd94ba1dac152c28d649": {
+    "return": "Neurodiversity refers to the natural variation in human brain function and behavioral traits. It encompasses a wide spectrum of neurological conditions, including autism, ADHD, and dyslexia. These conditions contribute to the strengths and unique perspectives of neurodivergent individuals, who often possess abilities that can be particularly valuable in fields like science, technology, engineering, and mathematics (STEM). Neurodiversity emphasizes that differences in brain functioning are not deficiencies; rather, they are variations that add to the richness of human diversity.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Neurodiversity, Inclusivity, Cognitive diversity",
+      "ll_keywords": "Autism spectrum, ADHD, Dyslexia, Neurological conditions, Social acceptance",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363659,
+    "update_time": 1770363659,
+    "_id": "local:query:87b11159fc38dd94ba1dac152c28d649"
+  },
+  "global:keywords:5ce489cd6189785c0f331ee86c75459e": {
+    "return": "{\"high_level_keywords\": [\"Neurodiversity\", \"Concept of diversity\"], \"low_level_keywords\": [\"Autism\", \"ADHD\", \"Neurological differences\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363660,
+    "update_time": 1770363660,
+    "_id": "global:keywords:5ce489cd6189785c0f331ee86c75459e"
+  },
+  "global:query:0cc90de85284ba8e33108737334ab8d1": {
+    "return": "Neurodiversity refers to the natural variation in human brain function and behavioral traits. It embraces the diverse neurological conditions that contribute to unique strengths and perspectives. This concept emphasizes that differences in brain function among individuals, including those with neurological conditions like autism, ADHD, and dyslexia, are natural forms of human diversity. These individuals often possess unique strengths and perspectives, particularly valuable in fields such as science, technology, engineering, and mathematics (STEM).\n\n### References\n\n* Neurodiversity refers to the natural variation in human brain function and behavioral traits. Neurodivergent individuals, including those with autism, ADHD, and dyslexia, often have unique strengths and perspectives that can be valuable in STEM fields. (Knowledge Graph Data)",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Neurodiversity, Concept of diversity",
+      "ll_keywords": "Autism, ADHD, Neurological differences",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363663,
+    "update_time": 1770363663,
+    "_id": "global:query:0cc90de85284ba8e33108737334ab8d1"
+  },
+  "hybrid:keywords:46e87a5500a584649b37da0f0c02f06d": {
+    "return": "{\"high_level_keywords\": [\"Neurodiversity\"], \"low_level_keywords\": [\"Autism spectrum\", \"Cognitive variations\", \"Neurological differences\", \"Inclusive environment\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363664,
+    "update_time": 1770363664,
+    "_id": "hybrid:keywords:46e87a5500a584649b37da0f0c02f06d"
+  },
+  "hybrid:query:bb240ff389936069e711882a7ea0be6c": {
+    "return": "Neurodiversity refers to the natural variation in human brain function and behavioral traits. It embraces the diverse neurological conditions, such as autism, ADHD, and dyslexia, which contribute to unique strengths and perspectives. Neurodiversity emphasizes that neurological differences are part of normal human diversity, and these differences can be particularly valuable in fields like science, technology, engineering, and mathematics (STEM). \n\n### References\n\n- [1] Neurodiversity refers to the natural variation in human brain function and behavioral traits. Neurodivergent individuals, including those with autism, ADHD, and dyslexia, often have unique strengths and perspectives that can be valuable in STEM fields. Effective mentoring for neurodivergent students requires understanding their communication styles, providing clear structure, and recognizing that different does not mean deficient. Mentors should focus on strengths, provide explicit instructions, and create an environment where neurodivergent mentees can thrive.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What is neurodiversity?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Neurodiversity",
+      "ll_keywords": "Autism spectrum, Cognitive variations, Neurological differences, Inclusive environment",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363668,
+    "update_time": 1770363668,
+    "_id": "hybrid:query:bb240ff389936069e711882a7ea0be6c"
+  },
+  "naive:query:69d06d9d65626e82b23f0a2dec2a9edf": {
+    "return": "Mentors working with neurodivergent students should adopt several strategies to effectively support their development in STEM fields:\n\n1. **Understanding Communication Styles**: Recognize and appreciate the unique communication styles of neurodivergent individuals. This understanding fosters better interaction and engagement.\n\n2. **Providing Clear Structure**: Establish a clear, structured environment where expectations are well-defined. This helps neurodivergent students comprehend what is required and how to succeed.\n\n3. **Recognizing Strengths**: Focus on the individual strengths of neurodivergent students. These strengths can provide unique perspectives and valuable contributions to STEM projects and tasks.\n\n4. **Offering Explicit Instructions**: As neurodivergent students often benefit from clarity, providing explicit instructions can help them understand complex tasks better.\n\n5. **Adapting Mentoring Techniques**: Use techniques such as scaffolding to break down complex tasks, visual aids for better comprehension, and flexible meeting formats to cater to various needs.\n\nThese methods can create an inclusive environment where neurodivergent mentees are empowered to thrive and succeed in their studies and careers.\n\n### References\n\n* Neurodiversity refers to the natural variation in human brain function and behavioral traits. Neurodivergent individuals, including those with autism, ADHD, and dyslexia, often have unique strengths and perspectives that can be valuable in STEM fields. Effective mentoring for neurodivergent students requires understanding their communication styles, providing clear structure, and recognizing that different does not mean deficient. Mentors should focus on strengths, provide explicit instructions, and create an environment where neurodivergent mentees can thrive. STEM project mentoring involves helping students navigate complex technical projects while developing both technical and professional skills. Effective mentors provide scaffolding, break down complex tasks, and help mentees understand the broader context of their work. For neurodivergent mentees, this may require additional considerations such as written communication, visual aids, and flexible meeting formats.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "naive",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363673,
+    "update_time": 1770363673,
+    "_id": "naive:query:69d06d9d65626e82b23f0a2dec2a9edf"
+  },
+  "local:keywords:bbbc949618e1305fddca95bb2de59930": {
+    "return": "{\"high_level_keywords\": [\"Mentorship\", \"Neurodivergent students\", \"Student development\"], \"low_level_keywords\": [\"Mentoring strategies\", \"Individualized learning approaches\", \"Support systems\", \"Learning differences\", \"Inclusive education\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363675,
+    "update_time": 1770363675,
+    "_id": "local:keywords:bbbc949618e1305fddca95bb2de59930"
+  },
+  "local:query:e71fd43ed438636de84568bfd7c391c8": {
+    "return": "Mentors working with neurodivergent students should tailor their approaches to meet the distinct needs and leverage the unique strengths of these individuals. Here are some key strategies for effective mentoring:\n\n1. **Understanding and Communication**: Mentors need to familiarize themselves with the diverse communication styles of neurodivergent students. It is important to understand that different does not imply deficiency. Communication should be clear and explicit, often incorporating written instructions and visual aids to facilitate comprehension.\n\n2. **Structured Environment**: Providing a strong structure is critical. Neurodivergent students tend to thrive in environments where expectations are well-defined and supported by consistency and predictability.\n\n3. **Focus on Strengths**: Recognizing and harnessing the unique strengths of neurodivergent individuals is crucial. This may involve tailoring tasks to align with a student's specific abilities and interests, which can be especially beneficial in STEM fields where their unique perspectives can lead to innovative problem-solving.\n\n4. **Adapted Mentoring Techniques**: In STEM project mentoring, mentors should break down complex tasks into manageable steps. This approach not only aids in developing technical expertise but also in honing professional skills. For neurodivergent students, additional considerations might include utilizing flexible meeting formats and incorporating tools that cater to individual learning preferences.\n\n5. **Supportive Environment**: Creating an environment where neurodivergent mentees feel valued and understood is essential. Such an atmosphere fosters confidence and encourages active engagement and creativity.\n\nBy integrating these methods, mentors can effectively guide neurodivergent students, helping them to navigate challenges and achieve success in their academic and professional pursuits.\n\n### References\n\n* Neurodiversity refers to the natural variation in human brain function and behavioral traits...\n* STEM project mentoring involves helping students navigate complex technical projects while...",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Mentorship, Neurodivergent students, Student development",
+      "ll_keywords": "Mentoring strategies, Individualized learning approaches, Support systems, Learning differences, Inclusive education",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363683,
+    "update_time": 1770363683,
+    "_id": "local:query:e71fd43ed438636de84568bfd7c391c8"
+  },
+  "global:keywords:6f66c40115f4103d527cb1496d6b5e27": {
+    "return": "{\"high_level_keywords\": [\"Mentoring\", \"Neurodivergent students\", \"Educational support\"], \"low_level_keywords\": [\"Mentorship strategies\", \"Autism\", \"ADHD\", \"Learning differences\", \"Individualized education plans\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363684,
+    "update_time": 1770363684,
+    "_id": "global:keywords:6f66c40115f4103d527cb1496d6b5e27"
+  },
+  "global:query:3e73dc3a91cf7ab822890b4dee5ae0b6": {
+    "return": "Mentoring neurodivergent students involves several thoughtful strategies to create an effective and supportive learning environment. It is essential to recognize and appreciate the unique strengths and perspectives that neurodivergent individuals bring, especially in STEM fields. Here are key considerations for mentoring:\n\n1. **Understand Communication Styles**: Mentors should familiarize themselves with the communication preferences and styles of neurodivergent students. This understanding helps in delivering instructions and feedback in a manner that resonates with the mentee.\n\n2. **Provide Clear Structure**: Neurodivergent students often benefit from a clear, structured approach. Mentors should provide explicit instructions and clear guidelines to help mentees navigate complex tasks effectively.\n\n3. **Focus on Strengths**: Rather than viewing different learning and working styles as deficiencies, mentors should focus on the strengths of neurodivergent students. This positive reinforcement can embolden students to thrive in their projects and academic pursuits.\n\n4. **Use Adaptable Communication Tools**: Effective mentoring may require the use of written communication, visual aids, or adaptable meeting formats to accommodate different needs and preferences.\n\n5. **Encourage an Inclusive Environment**: Creating an environment where neurodivergent mentees feel supported and included is crucial. Mentors should strive to make interactions and collaborations inclusive and equitable.\n\nBy incorporating these approaches, mentors can help neurodivergent students succeed in STEM projects and professional development. \n\n### References\n\n* No specific documents have been provided for citation.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Mentoring, Neurodivergent students, Educational support",
+      "ll_keywords": "Mentorship strategies, Autism, ADHD, Learning differences, Individualized education plans",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363689,
+    "update_time": 1770363689,
+    "_id": "global:query:3e73dc3a91cf7ab822890b4dee5ae0b6"
+  },
+  "hybrid:keywords:9101c36a81ae80ec74f768211b7c3be0": {
+    "return": "{\"high_level_keywords\": [\"Mentorship\", \"Neurodivergent students\", \"Educational guidance\"], \"low_level_keywords\": [\"Student support\", \"Learning differences\", \"Communication strategies\", \"Special needs education\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363691,
+    "update_time": 1770363691,
+    "_id": "hybrid:keywords:9101c36a81ae80ec74f768211b7c3be0"
+  },
+  "hybrid:query:242d2073b293331ed5a9861870e5238d": {
+    "return": "Mentoring neurodivergent students effectively requires a nuanced approach that acknowledges and capitalizes on their unique strengths and communication styles. Here are some key strategies:\n\n1. **Understanding Communication Styles**: Mentors should be aware of the distinct communication needs of neurodivergent individuals. This may involve using explicit instructions, written communication, or visual aids to provide clarity.\n\n2. **Providing Clear Structure**: Establishing clear guidelines and providing structured teaching can help neurodivergent students navigate complex tasks more efficiently. This includes breaking down tasks into smaller, manageable parts and offering step-by-step guidance.\n\n3. **Focusing on Strengths**: Neurodivergent students often possess unique strengths that can be highly beneficial, particularly in STEM fields. Mentors should focus on these strengths, recognizing that different does not mean deficient, and help mentees leverage their abilities.\n\n4. **Creating a Supportive Environment**: It is essential to foster an environment where neurodivergent students feel comfortable and supported. This might involve flexible meeting formats and a non-judgmental atmosphere where students can express themselves freely.\n\n5. **Utilizing STEM Project Mentoring Techniques**: STEM project mentoring involves guiding students through intricate technical projects while helping them develop both technical and professional skills. For neurodivergent mentees, this requires additional considerations tailored to their needs, potentially including the use of scaffolding and contextual understanding of their work.\n\nBy implementing these strategies, mentors can support neurodivergent students more effectively, aiding them in achieving academic and professional success. These approaches help ensure that mentoring is inclusive and adaptive to the varied needs of neurodivergent individuals.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "How should mentors work with neurodivergent students?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "Mentorship, Neurodivergent students, Educational guidance",
+      "ll_keywords": "Student support, Learning differences, Communication strategies, Special needs education",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363697,
+    "update_time": 1770363697,
+    "_id": "hybrid:query:242d2073b293331ed5a9861870e5238d"
+  },
+  "naive:query:2009762f90d409a5821c773cfa246869": {
+    "return": "Key considerations for STEM project mentoring include:\n\n1. **Understanding Neurodiversity**: It's essential to recognize the natural variation in human brain function and behavioral traits. Mentors should understand the unique strengths and perspectives of neurodivergent individuals, such as those with autism, ADHD, and dyslexia. This involves embracing the idea that different does not mean deficient and adapting mentoring approaches accordingly.\n\n2. **Effective Communication**: Mentors should tailor their communication styles to suit the needs of neurodivergent mentees. This can include providing clear and explicit instructions, using visual aids, and employing flexible meeting formats to ensure effective understanding and collaboration.\n\n3. **Focus on Strengths**: Highlighting and leveraging the strengths of neurodivergent students is crucial. Mentors should encourage these strengths while providing guidance and support in areas where the mentee might face challenges.\n\n4. **Structure and Scaffolding**: A structured approach is vital for guiding students through complex technical projects. Mentors should break down complex tasks into manageable steps and provide scaffolding to help mentees build the necessary skills.\n\n5. **Contextual Understanding**: Helping mentees understand the broader context of their work is also important. This involves making sure that mentees see how their project fits into larger technical and real-world applications, which can enhance motivation and engagement.\n\nBy considering these aspects, mentors can create an environment where all students, including neurodivergent ones, can thrive and succeed in STEM fields.",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "naive",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363702,
+    "update_time": 1770363702,
+    "_id": "naive:query:2009762f90d409a5821c773cfa246869"
+  },
+  "local:keywords:3e8818374236383c0b009553d074e1c2": {
+    "return": "{\"high_level_keywords\": [\"STEM project mentoring\", \"Mentorship considerations\", \"STEM education\"], \"low_level_keywords\": [\"Project goals\", \"Skill development\", \"Resource allocation\", \"Feedback mechanisms\", \"Student engagement\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363703,
+    "update_time": 1770363703,
+    "_id": "local:keywords:3e8818374236383c0b009553d074e1c2"
+  },
+  "local:query:33ba2778fd424a0366befbc672ca813f": {
+    "return": "Key considerations for STEM project mentoring, especially tailored for neurodivergent students, include understanding and adapting to their unique needs. Effective mentoring involves:\n\n1. **Understanding Communication Styles**: It's vital to recognize and adapt to various communication preferences and styles that neurodivergent individuals may have. \n\n2. **Providing Clear Structure**: Mentors should offer a structured approach with explicit instructions to help students navigate complex tasks more easily.\n\n3. **Focusing on Strengths**: Emphasizing the unique strengths and perspectives that neurodivergent students can bring to STEM fields is crucial in fostering a supportive mentoring environment.\n\n4. **Offering Scaffolding**: Breaking down complex tasks into manageable segments allows students to understand and tackle each part systematically.\n\n5. **Contextualizing Work**: Helping students see the broader context and impact of their projects enhances their understanding and engagement.\n\n6. **Utilizing Visual Aids and Written Communication**: These tools can be particularly helpful in conveying information clearly and can be more effective for some neurodivergent mentees.\n\n7. **Flexible Meeting Formats**: Adjusting how and when meetings occur can better accommodate different needs and preferences.\n\nThese tailored mentoring strategies ensure that neurodivergent students can develop both technical and professional skills effectively in STEM projects.\n\n### References\n\n- [1] (No title provided from the context)",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "local",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "STEM project mentoring, Mentorship considerations, STEM education",
+      "ll_keywords": "Project goals, Skill development, Resource allocation, Feedback mechanisms, Student engagement",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363709,
+    "update_time": 1770363709,
+    "_id": "local:query:33ba2778fd424a0366befbc672ca813f"
+  },
+  "global:keywords:fec62e511e3bdbab28c1bcb9ce0ad344": {
+    "return": "{\"high_level_keywords\": [\"STEM project mentoring\", \"Key considerations\", \"Mentorship\"], \"low_level_keywords\": [\"Collaboration\", \"Skill development\", \"Feedback mechanisms\", \"Student engagement\", \"Resource allocation\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363710,
+    "update_time": 1770363710,
+    "_id": "global:keywords:fec62e511e3bdbab28c1bcb9ce0ad344"
+  },
+  "global:query:cef402acb744aaf0648e30685e6a210e": {
+    "return": "Key considerations for STEM project mentoring include:\n\n1. **Technical and Professional Skills Development**: It involves guiding students through complex technical projects with the aim of developing both their technical expertise and professional skills. Effective mentors provide the necessary support to help students break down complex tasks and understand the broader context of their work.\n\n2. **Supportive and Structured Environment**: Mentors should provide a clear structure and create an environment where students can thrive. This is particularly important when mentoring neurodivergent individuals, as understanding their communication styles and providing explicit instructions can greatly enhance their learning experience.\n\n3. **Adapting Mentoring Approaches**: For neurodivergent mentees, additional considerations may include using written communication, incorporating visual aids, and adopting flexible meeting formats to accommodate different learning preferences.\n\nThese considerations ensure that the mentoring process is inclusive and tailored to meet the individual needs of all students, especially those who are neurodivergent.\n\n### References\n\n* Document Title Not Provided",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "STEM project mentoring, Key considerations, Mentorship",
+      "ll_keywords": "Collaboration, Skill development, Feedback mechanisms, Student engagement, Resource allocation",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363715,
+    "update_time": 1770363715,
+    "_id": "global:query:cef402acb744aaf0648e30685e6a210e"
+  },
+  "hybrid:keywords:c6c667fa34320a6eeccfbc43511d01b6": {
+    "return": "{\"high_level_keywords\": [\"STEM project mentoring\", \"Mentorship\", \"Educational guidance\"], \"low_level_keywords\": [\"Mentor selection\", \"Project objectives\", \"Skill development\", \"Collaboration\", \"Feedback mechanisms\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363716,
+    "update_time": 1770363716,
+    "_id": "hybrid:keywords:c6c667fa34320a6eeccfbc43511d01b6"
+  },
+  "hybrid:query:647359adee299ef0b2b67d59c5a2981a": {
+    "return": "Key considerations for STEM project mentoring, especially for neurodivergent individuals, include several adaptive strategies and supportive practices:\n\n1. **Understanding Neurodiversity**: STEM project mentors need to appreciate the natural variation in brain functions and behavioral traits. Neurodivergent individuals, such as those with autism, ADHD, and dyslexia, often bring unique strengths and perspectives that are of great value in STEM fields.\n\n2. **Effective Communication**: Mentors must understand the diverse communication styles of neurodivergent students. This involves using clear and explicit instructions and incorporating written communication and visual aids when necessary.\n\n3. **Structured Support**: Providing a clear and structured environment where neurodivergent mentees can work effectively is crucial. This includes breaking down complex tasks, using scaffolding, and ensuring that mentees understand the wider context and goals of their projects.\n\n4. **Strength-Based Approach**: Mentors should focus on leveraging the strengths of neurodivergent individuals, recognizing that different approaches and perspectives can be advantageous rather than deficient.\n\n5. **Flexible Interaction Formats**: Meetings and interactions may need to be adaptable, incorporating flexible formats that accommodate the varying needs of neurodivergent students.\n\nBy incorporating these considerations, STEM project mentoring can be highly effective, aiding students in developing both technical and professional skills while respecting and enhancing their unique capabilities.\n\n### References\n\n",
+    "cache_type": "query",
+    "chunk_id": null,
+    "original_prompt": "What are key considerations for STEM project mentoring?",
+    "queryparam": {
+      "mode": "hybrid",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 60,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "hl_keywords": "STEM project mentoring, Mentorship, Educational guidance",
+      "ll_keywords": "Mentor selection, Project objectives, Skill development, Collaboration, Feedback mechanisms",
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770363722,
+    "update_time": 1770363722,
+    "_id": "hybrid:query:647359adee299ef0b2b67d59c5a2981a"
+  },
+  "global:keywords:e65ae59e3ccb1899671e56d67e55c542": {
+    "return": "{\"high_level_keywords\": [\"Neurodiversity\"], \"low_level_keywords\": [\"Cognitive differences\", \"Autism spectrum\", \"ADHD\", \"Brain function\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what is neurodiversity",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770365484,
+    "update_time": 1770365484,
+    "_id": "global:keywords:e65ae59e3ccb1899671e56d67e55c542"
+  },
+  "global:keywords:04d0031ae4a93b869cd2307c7aad544a": {
+    "return": "{\"high_level_keywords\": [\"Neurodiversity\", \"Diversity in brain function\", \"Different neurological conditions\"], \"low_level_keywords\": [\"Autism spectrum\", \"Attention deficit hyperactivity disorder\", \"Learning disabilities\", \"Cognitive variation\"]}",
+    "cache_type": "keywords",
+    "chunk_id": null,
+    "original_prompt": "what is neurodiversity?",
+    "queryparam": {
+      "mode": "global",
+      "response_type": "Multiple Paragraphs",
+      "top_k": 40,
+      "chunk_top_k": 20,
+      "max_entity_tokens": 6000,
+      "max_relation_tokens": 8000,
+      "max_total_tokens": 30000,
+      "user_prompt": "",
+      "enable_rerank": true
+    },
+    "create_time": 1770404891,
+    "update_time": 1770404891,
+    "_id": "global:keywords:04d0031ae4a93b869cd2307c7aad544a"
+  }
+}

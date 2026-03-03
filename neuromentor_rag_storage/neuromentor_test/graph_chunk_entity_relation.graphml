@@ -1,0 +1,124 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd"><key id="d13" for="edge" attr.name="truncate" attr.type="string"/>
+<key id="d12" for="edge" attr.name="created_at" attr.type="long"/>
+<key id="d11" for="edge" attr.name="file_path" attr.type="string"/>
+<key id="d10" for="edge" attr.name="source_id" attr.type="string"/>
+<key id="d9" for="edge" attr.name="keywords" attr.type="string"/>
+<key id="d8" for="edge" attr.name="description" attr.type="string"/>
+<key id="d7" for="edge" attr.name="weight" attr.type="double"/>
+<key id="d6" for="node" attr.name="truncate" attr.type="string"/>
+<key id="d5" for="node" attr.name="created_at" attr.type="long"/>
+<key id="d4" for="node" attr.name="file_path" attr.type="string"/>
+<key id="d3" for="node" attr.name="source_id" attr.type="string"/>
+<key id="d2" for="node" attr.name="description" attr.type="string"/>
+<key id="d1" for="node" attr.name="entity_type" attr.type="string"/>
+<key id="d0" for="node" attr.name="entity_id" attr.type="string"/>
+<graph edgedefault="undirected"><node id="Neurodiversity">
+  <data key="d0">Neurodiversity</data>
+  <data key="d1">concept</data>
+  <data key="d2">Neurodiversity refers to the natural variation in human brain function and behavioral traits, embracing the diverse neurological conditions that contribute to unique strengths and perspectives.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="Neurodivergent Individuals">
+  <data key="d0">Neurodivergent Individuals</data>
+  <data key="d1">concept</data>
+  <data key="d2">Neurodivergent individuals include those with neurological conditions like autism, ADHD, and dyslexia, who often have unique strengths and perspectives beneficial to STEM fields.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="STEM Fields">
+  <data key="d0">STEM Fields</data>
+  <data key="d1">concept</data>
+  <data key="d2">STEM fields encompass science, technology, engineering, and mathematics disciplines where unique strengths and perspectives of neurodivergent individuals can be valuable.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="Mentoring">
+  <data key="d0">Mentoring</data>
+  <data key="d1">method</data>
+  <data key="d2">Mentoring for neurodivergent students requires understanding communication styles, providing clear structure, and focusing on their strengths in a supportive environment.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="STEM Project Mentoring">
+  <data key="d0">STEM Project Mentoring</data>
+  <data key="d1">method</data>
+  <data key="d2">STEM project mentoring involves guiding students through complex technical projects, helping them develop technical and professional skills, with adaptations for neurodivergent mentees.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="Autism">
+  <data key="d0">Autism</data>
+  <data key="d1">concept</data>
+  <data key="d2">Autism is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="ADHD">
+  <data key="d0">ADHD</data>
+  <data key="d1">concept</data>
+  <data key="d2">ADHD (Attention Deficit Hyperactivity Disorder) is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<node id="Dyslexia">
+  <data key="d0">Dyslexia</data>
+  <data key="d1">concept</data>
+  <data key="d2">Dyslexia is a neurological condition that may contribute to the strengths and unique perspectives of neurodivergent individuals.</data>
+  <data key="d3">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d4">unknown_source</data>
+  <data key="d5">1770363650</data>
+  <data key="d6"></data>
+</node>
+<edge source="Neurodiversity" target="Neurodivergent Individuals">
+  <data key="d7">1.0</data>
+  <data key="d8">Neurodiversity encompasses the neurological variations present in neurodivergent individuals.</data>
+  <data key="d9">neurological differences,variation</data>
+  <data key="d10">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d11">unknown_source</data>
+  <data key="d12">1770363652</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Neurodivergent Individuals" target="STEM Fields">
+  <data key="d7">1.0</data>
+  <data key="d8">Neurodivergent individuals possess unique strengths that can be valuable in STEM fields.</data>
+  <data key="d9">unique strengths,value</data>
+  <data key="d10">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d11">unknown_source</data>
+  <data key="d12">1770363652</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Neurodivergent Individuals" target="Mentoring">
+  <data key="d7">1.0</data>
+  <data key="d8">Mentoring for neurodivergent individuals involves understanding their needs and focusing on their strengths.</data>
+  <data key="d9">strength focus,support</data>
+  <data key="d10">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d11">unknown_source</data>
+  <data key="d12">1770363653</data>
+  <data key="d13"></data>
+</edge>
+<edge source="Mentoring" target="STEM Project Mentoring">
+  <data key="d7">1.0</data>
+  <data key="d8">STEM project mentoring builds on mentoring concepts to assist students in developing both technical and professional skills.</data>
+  <data key="d9">project support,skill development</data>
+  <data key="d10">chunk-2f1073ac1f21d98463500686452c82fc</data>
+  <data key="d11">unknown_source</data>
+  <data key="d12">1770363653</data>
+  <data key="d13"></data>
+</edge>
+</graph></graphml>

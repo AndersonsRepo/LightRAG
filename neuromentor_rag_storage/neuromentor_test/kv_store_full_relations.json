@@ -1,0 +1,26 @@
+{
+  "doc-2f1073ac1f21d98463500686452c82fc": {
+    "relation_pairs": [
+      [
+        "Neurodivergent Individuals",
+        "STEM Fields"
+      ],
+      [
+        "Mentoring",
+        "STEM Project Mentoring"
+      ],
+      [
+        "Mentoring",
+        "Neurodivergent Individuals"
+      ],
+      [
+        "Neurodivergent Individuals",
+        "Neurodiversity"
+      ]
+    ],
+    "count": 4,
+    "create_time": 1770363653,
+    "update_time": 1770363653,
+    "_id": "doc-2f1073ac1f21d98463500686452c82fc"
+  }
+}
